@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIS Control - Interactive Vessel Tracking</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 2L4 10V22L16 30L28 22V10L16 2Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M16 10L10 14V18L16 22L22 18V14L16 10Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <h1 class="app-title">AIS Control</h1>
+                <p class="app-subtitle">Interactive Vessel Tracking</p>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="filter-section">
+                    <h3 class="filter-title">Filters</h3>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Camera</label>
+                        <select id="camera-select" class="filter-select">
+                            <option value="camera-1">Camera 1</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Date</label>
+                        <input type="date" id="date-filter" class="filter-input" value="2022-06-04">
+                    </div>
+                    
+
+                    
+
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Center Main Panel -->
+        <main class="main-panel">
+            <div class="video-wrapper">
+                <!-- Video Title Bar -->
+                <div class="video-header">
+                    <div class="video-header-left">
+                        <span class="camera-name" id="camera-name">Camera 1</span>
+                        <span class="coordinates" id="coordinates">Coordinates</span>
+                    </div>
+                    <div class="video-header-right">
+                        <span class="time-display" id="time-display">UTC 08:13:00</span>
+                        <button class="time-toggle" id="time-toggle" title="Toggle UTC/Local">UTC</button>
+                        <span class="status-pill" id="status-pill">PLAYBACK</span>
+                    </div>
+                </div>
+                
+                <!-- Video Container -->
+                <div class="video-container">
+                    <video id="video" preload="metadata">
+                        <source src="/result/video/clip-01-web.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <canvas id="overlay"></canvas>
+                    
+                    <!-- Video Toolbar -->
+                    <div class="video-toolbar">
+                        <button class="toolbar-btn" id="toggle-grid" title="Toggle Grid">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <line x1="0" y1="4" x2="16" y2="4" stroke="currentColor" stroke-width="1"/>
+                                <line x1="0" y1="8" x2="16" y2="8" stroke="currentColor" stroke-width="1"/>
+                                <line x1="0" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="1"/>
+                                <line x1="4" y1="0" x2="4" y2="16" stroke="currentColor" stroke-width="1"/>
+                                <line x1="8" y1="0" x2="8" y2="16" stroke="currentColor" stroke-width="1"/>
+                                <line x1="12" y1="0" x2="12" y2="16" stroke="currentColor" stroke-width="1"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Video Controls -->
+                <div class="video-controls">
+                    <div class="playback-controls">
+                        <button class="control-btn" id="play-pause" title="Play/Pause">
+                            <svg id="play-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M6 4L16 10L6 16V4Z"/>
+                            </svg>
+                            <svg id="pause-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" style="display: none;">
+                                <rect x="6" y="4" width="4" height="12"/>
+                                <rect x="10" y="4" width="4" height="12"/>
+                            </svg>
+                        </button>
+                        <button class="control-btn" id="step-back" title="Step Back">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M8 5L3 10L8 15V11H15V9H8V5Z"/>
+                            </svg>
+                        </button>
+                        <button class="control-btn" id="step-forward" title="Step Forward">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M12 5L17 10L12 15V11H5V9H12V5Z"/>
+                            </svg>
+                        </button>
+                        <div class="speed-control">
+                            <label class="speed-label">Speed:</label>
+                            <select id="playback-speed" class="speed-select">
+                                <option value="0.5">0.5x</option>
+                                <option value="0.75">0.75x</option>
+                                <option value="1" selected>1x</option>
+                                <option value="1.5">1.5x</option>
+                                <option value="2">2x</option>
+                                <option value="4">4x</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-container">
+                        <input type="range" id="timeline-scrubber" class="timeline-scrubber" min="0" max="100" value="0" step="0.1">
+                        <div class="timeline-labels">
+                            <span id="current-time">00:00</span>
+                            <span id="total-time">00:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Right Info Panel -->
+        <aside class="info-panel">
+            <div class="info-panel-header">
+                <h2 class="panel-title">Detected Vessels</h2>
+                <div class="panel-controls">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="show-all-tracks" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Show all tracks</span>
+                    </label>
+                    <select id="vessel-filter" class="filter-dropdown">
+                        <option value="all">All Types</option>
+                        <option value="cargo">Cargo</option>
+                        <option value="tanker">Tanker</option>
+                        <option value="passenger">Passenger</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="vessel-list" id="vessel-list">
+                <!-- Vessel list will be populated by JavaScript -->
+                <div class="vessel-list-placeholder">Loading vessels...</div>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Vessel Tooltip -->
+    <div class="vessel-tooltip" id="vessel-tooltip" style="display: none;">
+        <div class="tooltip-content"></div>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>
